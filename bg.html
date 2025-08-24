@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pharaonic Programming — Entry (Active Glyphs)</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --night: #050814;
+        --royal: #0b3b66;
+        --turquoise: #0fb9b9;
+        --gold: #d6a94a;
+        --gold-2: #ffd26a;
+        --papyrus: #efe8d0;
+        --glass: rgba(255, 255, 255, 0.02);
+      }
+
+      /* Base */
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: linear-gradient(180deg, var(--night) 0%, var(--royal) 60%);
+        font-family: Inter, system-ui, Arial, sans-serif;
+        color: var(--papyrus);
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+
+      body {
+        opacity: 0;
+        transition: opacity 1s ease;
+      }
+      body.fade-in {
+        opacity: 1;
+      }
+      body.fade-out {
+        opacity: 0;
+      }
+
+      a {
+        color: darkorange;
+        text-decoration: none;
+        font-size: 20px;
+      }
+      .container {
+        position: relative;
+        min-height: 100vh;
+        padding: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        z-index: 3;
+      }
+
+      /* starfield & backdrop */
+      #stars {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .backdrop {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 36vh;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.95;
+      }
+
+      /* cartouche */
+      .cartouche {
+        position: relative;
+        z-index: 6;
+        width: min(920px, 92%);
+        max-width: 1100px;
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 20px;
+        align-items: center;
+        padding: 22px;
+        border-radius: 16px;
+        background: linear-gradient(
+          180deg,
+          rgba(2, 8, 12, 0.24),
+          rgba(0, 0, 0, 0.36)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.02);
+      }
+
+      /* glyph column */
+      .glyph-col {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px;
+        min-height: 220px;
+        position: relative;
+      }
+      .glyph-chip {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 20px;
+        color: var(--gold);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(0, 0, 0, 0.04)
+        );
+        box-shadow: 0 10px 26px rgba(2, 6, 12, 0.45);
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.22, 1),
+          box-shadow 0.28s;
+      }
+      .glyph-chip:hover {
+        transform: translateY(-6px) scale(1.04);
+        box-shadow: 0 18px 48px rgba(214, 169, 74, 0.18);
+      }
+      /* subtle pulsing */
+      @keyframes chipPulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.06);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .glyph-chip.pulse {
+        animation: chipPulse 2400ms ease-in-out infinite;
+      }
+
+      /* terminal */
+      .terminal {
+        position: relative;
+        border-radius: 10px;
+        padding: 12px;
+        min-height: 180px;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 8, 12, 0.36),
+          rgba(0, 6, 12, 0.18)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.02);
+        color: var(--papyrus);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+        font-weight: 700;
+      }
+      .prompt {
+        font-size: 18px;
+        line-height: 1.5;
+        color: var(--turquoise);
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+      }
+      #typed {
+        color: var(--papyrus);
+      }
+      #caret {
+        display: inline-block;
+        width: 10px;
+        background: var(--papyrus);
+        margin-left: 6px;
+        animation: blink 900ms steps(2, start) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* ankh sides */
+      .ankh-side {
+        position: fixed;
+        bottom: 22%;
+        z-index: 7;
+        width: 110px;
+        height: 110px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+          circle at 40% 30%,
+          rgba(255, 236, 170, 0.95),
+          rgba(214, 169, 74, 0.22)
+        );
+        border-radius: 18px;
+        box-shadow: 0 30px 80px rgba(214, 169, 74, 0.12);
+        cursor: pointer;
+        transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.22, 1);
+        filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.6));
+      }
+      .ankh-side .symbol {
+        font-size: 46px;
+        color: #1b1308;
+        text-shadow: 0 8px 30px rgba(255, 236, 170, 0.7);
+      }
+      .ankh-side:hover {
+        transform: translateY(-8px) scale(1.06);
+      }
+      .ankh-left {
+        left: 4%;
+      }
+      .ankh-right {
+        right: 4%;
+      }
+      @media (max-width: 800px) {
+        .ankh-side {
+          display: none;
+        }
+      }
+
+      /* glyph particle */
+      .particle {
+        position: fixed;
+        pointer-events: none;
+        font-size: 18px;
+        color: var(--gold);
+        text-shadow: 0 6px 20px rgba(255, 236, 170, 0.6);
+        will-change: transform, opacity;
+      }
+      .particle.fly {
+        transition: transform 900ms cubic-bezier(0.2, 0.9, 0.22, 1),
+          opacity 900ms ease;
+        opacity: 1;
+      }
+
+      /* glyph swarm + portal */
+      .swarm {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+      }
+      .glyph {
+        position: absolute;
+        font-size: 20px;
+        color: var(--gold);
+        text-shadow: 0 0 12px rgba(255, 236, 170, 0.6);
+        opacity: 0.95;
+        transform-origin: center;
+        transition: left 900ms ease, top 900ms ease, transform 900ms ease,
+          opacity 700ms ease;
+      }
+      .portal {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 50% 40%,
+          rgba(255, 236, 170, 0.95),
+          rgba(214, 169, 74, 0.4) 30%,
+          rgba(15, 185, 185, 0.06) 65%,
+          transparent 75%
+        );
+        box-shadow: 0 0 120px rgba(214, 169, 74, 0.22),
+          0 0 30px rgba(15, 185, 185, 0.08);
+        z-index: 9;
+        pointer-events: none;
+        transition: width 900ms cubic-bezier(0.2, 0.9, 0.22, 1),
+          height 900ms cubic-bezier(0.2, 0.9, 0.22, 1), opacity 600ms ease;
+        opacity: 0;
+      }
+      .portal.active {
+        width: 1800px;
+        height: 1800px;
+        opacity: 1;
+      }
+      .portal-text {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -40%);
+        z-index: 10;
+        text-align: center;
+        color: #111;
+        font-family: Cinzel, serif;
+        font-size: clamp(28px, 3.5vw, 56px);
+        font-weight: 900;
+        opacity: 0;
+        transition: opacity 650ms ease,
+          transform 700ms cubic-bezier(0.2, 0.9, 0.22, 1);
+        text-shadow: 0 6px 30px rgba(255, 236, 170, 0.65);
+      }
+      .portal-text.show {
+        opacity: 1;
+        transform: translate(-50%, -48%) scale(1.04);
+      }
+
+      /* small helper */
+      .controls {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 8px;
+      }
+      .cta {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: none;
+        font-weight: 900;
+        cursor: pointer;
+        background: linear-gradient(90deg, var(--gold), var(--gold-2));
+        color: #000;
+        box-shadow: 0 8px 28px rgba(214, 169, 74, 0.22);
+      }
+
+      .terminal-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      style="
+        position: fixed;
+        left: 20px;
+        top: 18px;
+        z-index: 8;
+        font-weight: 800;
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: monospace;
+      "
+    >
+      <div style="font-size: 28px">☥</div>
+      <div style="color: var(--turquoise)">0101 · PHARAONIC CODE</div>
+    </div>
+
+    <canvas id="stars"></canvas>
+    <svg
+      class="backdrop"
+      viewBox="0 0 1200 360"
+      preserveAspectRatio="xMidYMax slice"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="sand" x1="0" x2="1">
+          <stop offset="0" stop-color="#f6d98c" />
+          <stop offset="1" stop-color="#d4a94a" />
+        </linearGradient>
+      </defs>
+      <g>
+        <path d="M80 360 L360 60 L640 360 Z" fill="rgba(0,0,0,0.12)" />
+        <path d="M340 360 L680 18 L1040 360 Z" fill="url(#sand)" />
+        <path d="M760 360 L980 160 L1200 360 Z" fill="rgba(0,0,0,0.10)" />
+      </g>
+    </svg>
+
+    <div id="ankhLeft" class="ankh-side ankh-left" title="Insert Ankh">
+      <div class="symbol">☥</div>
+    </div>
+    <div id="ankhRight" class="ankh-side ankh-right" title="Insert Ankh">
+      <div class="symbol">☥</div>
+    </div>
+
+    <div class="container" role="main">
+      <div
+        class="cartouche"
+        id="cartouche"
+        role="region"
+        aria-label="Welcome terminal"
+      >
+        <div class="glyph-col" id="glyphCol" aria-hidden="false"></div>
+
+        <div class="terminal-container">
+          <div class="terminal" aria-live="polite">
+            <div class="prompt">
+              &gt; <span id="typed"></span
+              ><span id="caret" aria-hidden="true">_</span>
+            </div>
+            <div
+              id="hint"
+              style="
+                margin-top: 8px;
+                color: rgba(239, 232, 208, 0.6);
+                font-size: 13px;
+              "
+            >
+              Enter your name. Press Enter to proceed.
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="clearBtn" class="cta">Clear</button>
+            <button id="enterBtn" class="cta">Enter ↵</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="swarm" id="swarm" aria-hidden="true"></div>
+    <div class="portal" id="portal" aria-hidden="true"></div>
+    <div class="portal-text" id="portalText" aria-hidden="true">WELCOME</div>
+
+    <script>
+      /* ===== state ===== */
+      const glyphs = [
+        "𓂀",
+        "𓊖",
+        "𓆑",
+        "𓇌",
+        "𓍯",
+        "𓂓",
+        "𓄿",
+        "𓆣",
+        "𓋴",
+        "𓊹",
+        "𓈖",
+        "𓊃",
+        "𓇳",
+        "𓏏",
+        "𓐍",
+        "𓂋",
+        "𓆤",
+        "𓂧",
+        "𓈎",
+        "𓋹",
+        "⟐",
+        "⊕",
+        "∴",
+        "λ",
+        "0",
+        "1",
+      ];
+      const typedEl = document.getElementById("typed");
+      const hintEl = document.getElementById("hint");
+      const swarm = document.getElementById("swarm");
+      const portal = document.getElementById("portal");
+      const portalText = document.getElementById("portalText");
+      const glyphCol = document.getElementById("glyphCol");
+      const ankhLeft = document.getElementById("ankhLeft");
+      const ankhRight = document.getElementById("ankhRight");
+
+      let nameBuffer = "";
+      let revealing = false;
+
+      /* ===== starfield & backdrop ===== */
+      const starCanvas = document.getElementById("stars");
+      const sctx = starCanvas.getContext("2d");
+      function resizeStars() {
+        starCanvas.width = innerWidth * devicePixelRatio;
+        starCanvas.height = innerHeight * devicePixelRatio;
+        starCanvas.style.width = innerWidth + "px";
+        starCanvas.style.height = innerHeight + "px";
+        sctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      }
+      window.addEventListener("resize", () => {
+        resizeStars();
+        initStars();
+      });
+      resizeStars();
+
+      let stars = [];
+      function initStars() {
+        stars = [];
+        const count = Math.round(
+          Math.max(60, Math.min(300, (innerWidth * innerHeight) / 40000))
+        );
+        for (let i = 0; i < count; i++)
+          stars.push({
+            x: Math.random() * innerWidth,
+            y: Math.random() * innerHeight,
+            r: Math.random() * 1.6 + 0.2,
+            a: Math.random() * 0.7 + 0.2,
+            vy: Math.random() * 0.2 + 0.02,
+          });
+      }
+      function renderStars() {
+        sctx.clearRect(0, 0, innerWidth, innerHeight);
+        for (const s of stars) {
+          s.y += s.vy;
+          if (s.y > innerHeight) s.y = 0;
+          sctx.beginPath();
+          sctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          sctx.fillStyle = `rgba(255,240,200,${s.a})`;
+          sctx.fill();
+        }
+        requestAnimationFrame(renderStars);
+      }
+      initStars();
+      renderStars();
+
+      /* ===== glyph chips (clickable & pulsing) ===== */
+      (function buildGlyphChips() {
+        const sample = glyphs.slice(0, 12);
+        sample.forEach((g, i) => {
+          const el = document.createElement("div");
+          el.className = "glyph-chip pulse";
+          el.textContent = g;
+          el.title = "Insert " + g;
+          el.addEventListener("click", () => {
+            nameBuffer += g;
+            updateTyped();
+            emitGlyphParticleFromElement(el, g, { burst: true });
+          });
+          glyphCol.appendChild(el);
+        });
+      })();
+
+      /* ===== typed update & physical keyboard mapping ===== */
+      function updateTyped() {
+        typedEl.textContent = nameBuffer || "";
+      }
+
+      let shift = false,
+        caps = false;
+      function handleKey(label) {
+        if (revealing) return;
+        if (label === "Back") {
+          nameBuffer = nameBuffer.slice(0, -1);
+          updateTyped();
+          return;
+        }
+        if (label === "Enter") {
+          startReveal();
+          return;
+        }
+        if (label === "Shift") {
+          shift = !shift;
+          return;
+        }
+        if (label === "Space") {
+          nameBuffer += " ";
+          updateTyped();
+          return;
+        }
+
+        let out = label;
+        if (out.length === 1 && /[a-zA-Z]/.test(out)) {
+          const wantUpper = caps ^ shift;
+          out = wantUpper ? out.toUpperCase() : out.toLowerCase();
+        }
+        nameBuffer += out;
+        updateTyped();
+        if (shift) shift = false;
+      }
+
+      /* physical keyboard */
+      document.addEventListener("keydown", (e) => {
+        if (revealing) return;
+        // map physical key to virtual effect
+        if (e.key === "Backspace") {
+          nameBuffer = nameBuffer.slice(0, -1);
+          updateTyped();
+          e.preventDefault();
+          emitGlyphParticle("⌫");
+          return;
+        }
+        if (e.key === "Enter") {
+          startReveal();
+          emitGlyphParticle("↵");
+          return;
+        }
+        if (e.key === "CapsLock") {
+          caps = !caps;
+          hintEl.textContent = caps ? "Caps ON" : "Enter your name";
+          return;
+        }
+        if (e.key.length === 1) {
+          // accept common printable keys
+          if (/^[\w\d \-\=\[\]\\;',\.\/`]$/.test(e.key)) {
+            nameBuffer += e.key;
+            updateTyped();
+            emitGlyphParticle(e.key);
+          }
+        }
+      });
+
+      /* ===== particles from element (used for keys & glyph chips) ===== */
+      function emitGlyphParticleFromElement(
+        el,
+        providedGlyph = null,
+        opts = { burst: false }
+      ) {
+        const rect = el.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const glyph =
+          providedGlyph || glyphs[Math.floor(Math.random() * glyphs.length)];
+        emitGlyphParticle(glyph, x, y, opts);
+      }
+      function emitGlyphParticle(
+        glyph = "𓂀",
+        startX = null,
+        startY = null,
+        opts = { burst: false }
+      ) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.textContent = glyph;
+        document.body.appendChild(p);
+
+        // start position: if coords provided use them, else random around glyph column
+        let sx =
+          startX !== null
+            ? startX
+            : innerWidth * 0.2 + (Math.random() * 80 - 40);
+        let sy =
+          startY !== null
+            ? startY
+            : innerHeight * 0.4 + (Math.random() * 120 - 60);
+        p.style.left = sx + "px";
+        p.style.top = sy + "px";
+        p.style.opacity = 0;
+        p.style.transform = "translate(-50%,-50%) scale(.8)";
+
+        requestAnimationFrame(() => {
+          p.classList.add("fly");
+          // move to a point: upward + slight curve toward center
+          const tx = innerWidth * 0.5 + (Math.random() * 240 - 120);
+          const ty = innerHeight * 0.33 + (Math.random() * 120 - 60);
+          p.style.transform = `translate(-50%,-50%) translate(${tx - sx}px, ${
+            ty - sy
+          }px) rotate(${Math.random() * 360}deg) scale(${
+            1 + Math.random() * 0.6
+          })`;
+          p.style.opacity = 1;
+        });
+
+        // fade out and remove
+        setTimeout(() => {
+          p.style.opacity = 0;
+          p.style.transform += " translateZ(0) scale(.6)";
+        }, 900 + (opts.burst ? 90 : 0));
+        setTimeout(() => p.remove(), 1600);
+      }
+
+      /* ===== glyph column gently emits particles periodically ===== */
+      setInterval(() => {
+        // choose a random chip element to emit from
+        const chips = Array.from(document.querySelectorAll(".glyph-chip"));
+        if (chips.length === 0) return;
+        const el = chips[Math.floor(Math.random() * chips.length)];
+        // small non-burst particle
+        emitGlyphParticleFromElement(el);
+      }, 900);
+
+      /* ===== glyph swarm + portal reveal (same cinematic) ===== */
+      function spawnSwarm(n = 80) {
+        swarm.innerHTML = "";
+        const W = innerWidth,
+          H = innerHeight;
+        for (let i = 0; i < n; i++) {
+          const el = document.createElement("div");
+          el.className = "glyph";
+          el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+          const edge = Math.random();
+          if (edge < 0.25) {
+            el.style.left = Math.random() * W + "px";
+            el.style.top = -40 + "px";
+          } else if (edge < 0.5) {
+            el.style.left = Math.random() * W + "px";
+            el.style.top = H + 40 + "px";
+          } else if (edge < 0.75) {
+            el.style.left = -40 + "px";
+            el.style.top = Math.random() * H + "px";
+          } else {
+            el.style.left = W + 40 + "px";
+            el.style.top = Math.random() * H + "px";
+          }
+          el.style.fontSize = 14 + Math.random() * 28 + "px";
+          swarm.appendChild(el);
+          const toX = W * (0.2 + Math.random() * 0.6);
+          const toY = H * (0.1 + Math.random() * 0.8);
+          setTimeout(() => {
+            el.style.transition = `left ${6 + Math.random() * 6}s linear, top ${
+              6 + Math.random() * 6
+            }s linear, transform 6s linear`;
+            el.style.left = toX + "px";
+            el.style.top = toY + "px";
+            el.style.transform = `rotate(${Math.random() * 360}deg)`;
+          }, 80 + Math.random() * 400);
+        }
+      }
+
+      function startReveal() {
+        if (revealing) return;
+        revealing = true;
+        const name = nameBuffer.trim() || "Stranger";
+        hintEl.textContent = "Welcome, " + name + " — opening glyph portal...";
+        spawnSwarm(120);
+        setTimeout(() => gatherToPortal(name), 900);
+      }
+
+      function gatherToPortal(name) {
+        const elems = Array.from(document.querySelectorAll(".glyph"));
+        const centerX = innerWidth / 2;
+        const centerY = innerHeight / 2;
+        elems.forEach((el, i) => {
+          const angle =
+            (i / elems.length) * Math.PI * 8 + (Math.random() * 0.8 - 0.4);
+          const r = 40 + Math.random() * 180;
+          const tx = centerX + Math.cos(angle) * r;
+          const ty = centerY + Math.sin(angle) * r;
+          el.style.transition = `left ${
+            700 + Math.random() * 500
+          }ms cubic-bezier(.2,.9,.22,1), top ${
+            700 + Math.random() * 500
+          }ms cubic-bezier(.2,.9,.22,1), transform 900ms ease, opacity 700ms ease`;
+          el.style.left = tx + "px";
+          el.style.top = ty + "px";
+          el.style.transform = `scale(${0.9 + Math.random() * 0.6}) rotate(${
+            Math.random() * 720
+          }deg)`;
+        });
+
+        setTimeout(() => {
+          portal.classList.add("active");
+          elems.forEach((el, idx) =>
+            setTimeout(() => (el.style.opacity = 0.12), 220 + idx * 6)
+          );
+        }, 1400);
+
+        setTimeout(() => {
+          portalText.textContent = `WELCOME, ${name.toUpperCase()}`;
+          portalText.classList.add("show");
+          pulseAnkhAndBinary();
+        }, 2000);
+
+        setTimeout(() => {
+          document.body.style.transition = "opacity 700ms ease";
+          document.body.style.opacity = 0;
+          setTimeout(() => {
+            window.location.href = "home.html"; // change to your home url
+          }, 700);
+        }, 3600);
+      }
+
+      function pulseAnkhAndBinary() {
+        const t = document.createElement("div");
+        t.style.position = "absolute";
+        t.style.right = "20px";
+        t.style.bottom = "18px";
+        t.style.padding = "8px 12px";
+        t.style.borderRadius = "10px";
+        t.style.background =
+          "linear-gradient(90deg, rgba(214,169,74,0.12), rgba(15,185,185,0.06))";
+        t.style.color = "#03131c";
+        t.style.fontWeight = "900";
+        t.style.zIndex = 12;
+        t.textContent = "☥ 010101";
+        document.getElementById("cartouche").appendChild(t);
+        setTimeout(() => (t.style.opacity = "0.0"), 1700);
+        setTimeout(() => t.remove(), 2300);
+      }
+
+      /* ankhs insert ankh + pulse */
+      function insertAnkhPulse(sideEl) {
+        if (revealing) return;
+        nameBuffer += "☥";
+        updateTyped();
+        sideEl.classList.add("pulse");
+        setTimeout(() => sideEl.classList.remove("pulse"), 520);
+      }
+      ankhLeft.addEventListener("click", () => insertAnkhPulse(ankhLeft));
+      ankhRight.addEventListener("click", () => insertAnkhPulse(ankhRight));
+
+      /* clear & enter buttons */
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        if (revealing) return;
+        nameBuffer = "";
+        updateTyped();
+      });
+      document
+        .getElementById("enterBtn")
+        .addEventListener("click", () => startReveal());
+
+      /* initial alive swarm */
+      spawnSwarm(28);
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        document.body.classList.add("fade-in");
+
+        // Handle clicks on links
+        document.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            document.body.classList.remove("fade-in");
+            document.body.classList.add("fade-out");
+            setTimeout(() => {
+              window.location.href = link.href;
+            }, 1000); // matches transition time
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

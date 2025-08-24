@@ -1,0 +1,818 @@
+/* Hieroglyph dividers (top & bottom) */
+.hieroglyph-divider {
+  text-align: center;
+  font-size: 4rem;
+  color: #d6b33f;
+  text-shadow: 0 0 12px rgba(255, 215, 120, 0.6);
+  margin: 20px 0;
+  letter-spacing: 8px;
+}
+
+.hieroglyph-divider.top {
+  margin-bottom: 40px;
+}
+
+.hieroglyph-divider.bottom {
+  margin-top: 40px;
+}
+
+body {
+  margin: 0;
+  background: #000; /* night */
+  font-family: "Cinzel Decorative", serif;
+  color: #e6c300;
+  position: relative;
+}
+
+/* 2) Sunrise layer that fades in AFTER the Ankh riseIn (3s) */
+body::before {
+  content: "";
+  position: absolute; /* not fixed */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; /* only cover first screen */
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 200, 80, 0.85) 0%,
+    rgba(240, 140, 40, 0.8) 35%,
+    rgba(160, 90, 30, 0.7) 65%,
+    rgba(50, 30, 20, 1) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  animation: sunriseReveal 4s ease-in-out forwards;
+  animation-delay: 3s;
+}
+
+@keyframes sunriseReveal {
+  to {
+    opacity: 1;
+  }
+}
+
+.hero {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* 3) Make symbols and content sit ABOVE the gradient */
+.bg-container {
+  z-index: 1;
+} /* was -1 */
+.section-wrapper {
+  z-index: 2;
+} /* you already have this */
+
+/* === Pharaonic/Code Floating Symbols === */
+.symbol {
+  position: absolute;
+  font-size: 1.8rem;
+  color: rgba(255, 215, 0, 0.6);
+  opacity: 0;
+  animation: floatAndFadeShimmer 6s infinite ease-in-out;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 30px rgba(0, 200, 200, 0.4);
+}
+
+@keyframes floatAndFadeShimmer {
+  0% {
+    transform: translateY(100vh) scale(0.8) rotate(0deg);
+    opacity: 0;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+  }
+  20% {
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(50vh) scale(1.1) rotate(20deg);
+    opacity: 1;
+    text-shadow: 0 0 15px rgba(255, 230, 120, 0.9);
+  }
+  100% {
+    transform: translateY(-20vh) scale(0.9) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes floatAndFade {
+  0% {
+    transform: translateY(100vh) scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(50vh) scale(1.1) rotate(20deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-20vh) scale(0.9) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Varying speeds/delays */
+.symbol:nth-child(odd) {
+  font-size: 2.2rem;
+}
+.symbol:nth-child(even) {
+  font-size: 1.4rem;
+}
+
+.section-wrapper {
+  position: relative;
+  width: 100%;
+  padding: 0 40px;
+  margin-bottom: 10%;
+  box-sizing: border-box;
+  text-align: center;
+  /* Ensure wrapper is above the canvas */
+  z-index: 2;
+}
+
+/* === New CSS Animated Background === */
+.bg-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  perspective: 800px;
+}
+
+.shape {
+  position: absolute;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.4),
+    rgba(255, 230, 100, 0.1)
+  );
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.6);
+  border-radius: 50%; /* Default shape is a circle */
+  opacity: 0;
+  animation: floatAndFade infinite ease-in-out;
+  transform-style: preserve-3d;
+}
+
+/* Specific shapes for visual variety */
+.shape.triangle {
+  width: 0;
+  height: 0;
+  background: none;
+  box-shadow: none;
+  border-style: solid;
+  border-width: 0 20px 30px 20px;
+  border-color: transparent transparent rgba(255, 215, 0, 0.5) transparent;
+}
+
+.shape.square {
+  border-radius: 0;
+  border-color: transparent transparent transparent transparent;
+}
+
+@keyframes floatAndFade {
+  0% {
+    transform: translateZ(0) translateY(100vh) rotateX(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: translateZ(200px) translateY(50vh) rotateX(45deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateZ(0) translateY(-20vh) rotateX(90deg);
+    opacity: 0;
+  }
+}
+
+/* Create and position the shapes with varying sizes, delays, and speeds */
+/* Circle 1 */
+.shape:nth-child(1) {
+  top: 10%;
+  left: 20%;
+  width: 50px;
+  height: 50px;
+  animation-duration: 15s;
+  animation-delay: 2s;
+}
+/* Triangle 2 */
+.shape:nth-child(2) {
+  top: 30%;
+  left: 70%;
+  width: 40px;
+  height: 40px;
+  animation-duration: 18s;
+  animation-delay: 4s;
+}
+/* Square 3 */
+.shape:nth-child(3) {
+  top: 50%;
+  left: 40%;
+  width: 30px;
+  height: 30px;
+  animation-duration: 12s;
+  animation-delay: 6s;
+}
+/* Circle 4 */
+.shape:nth-child(4) {
+  top: 70%;
+  left: 10%;
+  width: 60px;
+  height: 60px;
+  animation-duration: 20s;
+  animation-delay: 8s;
+}
+/* Triangle 5 */
+.shape:nth-child(5) {
+  top: 90%;
+  left: 80%;
+  width: 35px;
+  height: 35px;
+  animation-duration: 14s;
+  animation-delay: 10s;
+}
+/* Circle 6 */
+.shape:nth-child(6) {
+  top: 20%;
+  left: 50%;
+  width: 45px;
+  height: 45px;
+  animation-duration: 16s;
+  animation-delay: 1s;
+}
+/* Square 7 */
+.shape:nth-child(7) {
+  top: 80%;
+  left: 60%;
+  width: 55px;
+  height: 55px;
+  animation-duration: 19s;
+  animation-delay: 5s;
+}
+/* Circle 8 */
+.shape:nth-child(8) {
+  top: 40%;
+  left: 30%;
+  width: 25px;
+  height: 25px;
+  animation-duration: 13s;
+  animation-delay: 7s;
+}
+
+/* === Ankh animation === */
+.ankh-container {
+  position: absolute;
+  bottom: 180px;
+  left: 50%;
+  width: 200px;
+  height: 340px;
+  filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.25));
+  transform: translateX(-50%) translateY(50%);
+  opacity: 0;
+  animation: riseIn 3s ease-out forwards;
+  z-index: 3;
+}
+
+@keyframes riseIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(50px) scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+/* Loop */
+.ankh-loop {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 160px;
+}
+.ankh-loop:before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 30px;
+  width: 90px;
+  height: 160px;
+  border: 12px solid #c89b3c;
+  border-radius: 50% 50% 52% 52% / 50% 50% 60% 60%;
+  border-bottom: none;
+  background: radial-gradient(circle at 40% 40%, #fff8dc, #e1b653, #a66f00);
+  box-sizing: border-box;
+  animation: loopShine 4s ease-out forwards;
+  animation-delay: 2.5s;
+}
+@keyframes loopShine {
+  0% {
+    box-shadow: 0 0 20px gold, 0 0 60px rgba(255, 215, 0, 0.7);
+  }
+  60% {
+    box-shadow: 0 0 120px gold, 0 0 250px rgba(255, 215, 0, 1);
+  }
+  100% {
+    box-shadow: 0 0 40px gold, 0 0 80px rgba(255, 215, 0, 0.8);
+  }
+}
+
+/* Stem */
+.ankh-stem {
+  position: absolute;
+  top: 160px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 200px;
+  background: linear-gradient(to bottom, #ffe6a7, #d4af37, #8c5e10);
+  clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+  animation: partShine 4s ease-out forwards;
+  animation-delay: 2.7s;
+}
+.ankh-arms {
+  position: absolute;
+  top: 160px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 24px;
+  background: linear-gradient(to right, #ffe6a7, #d4af37, #8c5e10);
+  border-radius: 15px;
+  animation: partShine 4s ease-out forwards;
+  animation-delay: 2.9s;
+}
+@keyframes partShine {
+  0% {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+  }
+  60% {
+    box-shadow: 0 0 90px rgba(255, 215, 0, 1);
+  }
+  100% {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+  }
+}
+
+/* Inner loop */
+.ankh-loop-inner {
+  position: absolute;
+  bottom: 100px;
+  left: 30px;
+  width: 90px;
+  height: 110px;
+  border: 6px solid rgba(255, 215, 0, 0.6);
+  border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+  border-bottom: none;
+  animation: innerShine 4s ease-out forwards;
+  animation-delay: 2.8s;
+}
+@keyframes innerShine {
+  0% {
+    border-color: rgba(255, 215, 0, 0.4);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  }
+  60% {
+    border-color: rgba(255, 255, 200, 1);
+    box-shadow: 0 0 80px rgba(255, 255, 160, 1);
+  }
+  100% {
+    border-color: rgba(255, 215, 0, 0.9);
+    box-shadow: 0 0 35px rgba(255, 215, 0, 0.8);
+  }
+}
+
+/* Aura */
+.ankh-glow-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 215, 0, 0.7),
+    transparent 70%
+  );
+  opacity: 0;
+  z-index: -1;
+  animation: auraExpand 6s ease-out forwards;
+  animation-delay: 3s;
+}
+@keyframes auraExpand {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  60% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(20);
+  }
+}
+
+/* === Logo === */
+.logo {
+  position: relative;
+  display: inline-block;
+  margin-top: 420px;
+  font-size: 3rem;
+  background: linear-gradient(to right, #fff8dc, #ffd700, #a66f00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 6px;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.6);
+  opacity: 0;
+  animation: logoFadeIn 4s ease-out forwards;
+  animation-delay: 5s;
+}
+@keyframes logoFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* === USP (tagline glowing) === */
+.usp {
+  margin-top: 15px;
+  font-family: "Cinzel", serif;
+  font-size: 1.3rem;
+  color: #c0c0c0;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+  opacity: 0;
+  animation: logoFadeIn 4s ease-out forwards;
+  animation-delay: 5s;
+}
+
+/* =================================================================================== */
+/* =================================================================================== */
+/* PHARAONIC KING SCROLL THEME */
+
+.content-sections {
+  background: linear-gradient(
+      145deg,
+      rgba(240, 225, 190, 0.96) 0%,
+      rgba(228, 200, 140, 0.92) 30%,
+      rgba(212, 175, 95, 0.88) 65%,
+      rgba(240, 220, 170, 0.95) 100%
+    ),
+    url("images/hieroglyph-texture.png"); /* optional texture */
+  background-blend-mode: overlay;
+  background-size: cover;
+  background-position: center;
+  color: #5a3b1a; /* sandstone tone */
+  /* padding: 80px 40px; */
+  border-radius: 28px;
+  border: 8px solid #d4af37; /* golden royal frame */
+  box-shadow: 0 0 60px rgba(212, 175, 55, 0.4),
+    inset 0 0 40px rgba(255, 245, 200, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scroll container */
+.scroll-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Content text */
+.about-content {
+  flex: 1;
+  min-width: 300px;
+}
+
+.about-content h2 {
+  font-size: 3rem;
+  color: #b8860b;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 14px rgba(255, 220, 120, 0.7);
+  font-family: "Cinzel", serif; /* Regal font */
+}
+
+.about-content p {
+  font-size: 1.4rem;
+  line-height: 1.9;
+  color: #5a3b1a;
+  font-family: "Merriweather", serif;
+}
+
+/* Image styling */
+.about-image img {
+  width: 390px;
+  border-radius: 24px;
+  border: 5px solid #d4af37;
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.35);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+  /* NEW animations */
+  animation: floatImage 6s ease-in-out infinite,
+    glowPulse 4s ease-in-out infinite;
+}
+
+/* Hover stays stronger */
+.about-image img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 45px rgba(212, 175, 55, 0.65);
+}
+
+/* Gentle floating effect */
+@keyframes floatImage {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* ===================================================================== */
+
+.skills-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+  position: relative;
+  padding: 50px 20px;
+}
+
+.skills-title {
+  font-size: 2.8rem;
+  font-weight: bold;
+  color: #5a3b00;
+  text-shadow: 0 0 12px rgba(255, 215, 100, 0.7);
+  margin-bottom: 60px;
+  position: relative;
+}
+
+/* Orb container */
+.orbit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  perspective: 1000px;
+}
+
+.skill-orb {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 240, 200, 1) 0%,
+    rgba(255, 228, 150, 0.95) 30%,
+    rgba(250, 210, 110, 0.92) 65%,
+    rgba(255, 236, 170, 1) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #5a3b1a; /* sandstone tone */
+  border: 3px solid #d4af37; /* golden rim */
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.35),
+    inset 0 0 12px rgba(255, 255, 255, 0.6);
+  transform-style: preserve-3d;
+  animation: float 6s ease-in-out infinite;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.skill-orb:hover {
+  transform: scale(1.15) rotateY(10deg);
+  box-shadow: 0 0 40px rgba(212, 175, 55, 0.6),
+    inset 0 0 16px rgba(255, 255, 255, 0.9);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 248, 210, 1) 0%,
+    rgba(255, 236, 170, 1) 30%,
+    rgba(255, 228, 130, 0.95) 65%,
+    rgba(255, 255, 190, 1) 100%
+  ); /* lighter highlight on hover */
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotateY(10deg);
+  }
+}
+/* ===================================================================== */
+.projects-section {
+  background: linear-gradient(
+      145deg,
+      rgba(20, 15, 5, 0.95) 0%,
+      /* deep temple brown */ rgba(40, 30, 15, 0.92) 40%,
+      /* sandstone shadow */ rgba(15, 10, 5, 0.96) 100%
+        /* near black obsidian */
+    ),
+    url("/images/Golden\ Hieroglyphs\ on\ Dark\ Background.png"); /* optional hieroglyph texture */
+  background-blend-mode: multiply;
+  background-size: cover;
+  background-position: center;
+  color: #f5e6c8; /* parchment text tone */
+  padding: 90px 50px;
+  border-radius: 28px;
+  border: 6px solid #cdaa2c; /* golden frame */
+  box-shadow: 0 0 60px rgba(212, 175, 55, 0.3),
+    inset 0 0 40px rgba(255, 220, 100, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.projects-section h2 {
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: bold;
+  color: #ffd369; /* golden title */
+  text-shadow: 0 0 12px rgba(255, 200, 80, 0.8);
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.projects-section h2::before,
+.projects-section h2::after {
+  content: "𓋹𓏏𓊹𓏏𓋹";
+  font-size: 1.4rem;
+  color: #ffd369;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.projects-section h2::before {
+  top: -35px;
+}
+.projects-section h2::after {
+  bottom: -35px;
+}
+
+/* Project Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  margin-top: 60px;
+}
+
+.project-card {
+  background: linear-gradient(145deg, #2c1e0e, #3d2a15);
+  border: 3px solid #d4af37;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.7);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 35px rgba(212, 175, 55, 0.5),
+    inset 0 0 20px rgba(255, 245, 200, 0.25);
+}
+
+/* Image Styling */
+.project-image img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 2px solid #d4af37;
+  filter: brightness(0.9) contrast(1.1);
+  transition: filter 0.3s ease;
+}
+
+.project-card:hover .project-image img {
+  filter: brightness(1.05) contrast(1.2);
+}
+
+/* Info */
+.project-info {
+  padding: 20px;
+  text-align: center;
+}
+
+.project-info h3 {
+  color: #ffd369;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px rgba(255, 200, 80, 0.7);
+}
+
+.project-info p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #f5e6c8;
+}
+/* =================================================================== */
+.services-section {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 240, 200, 0.95) 0%,
+    rgba(255, 228, 150, 0.92) 30%,
+    rgba(250, 210, 110, 0.9) 65%,
+    rgba(255, 236, 170, 0.95) 100%
+  );
+  padding: 100px 40px;
+  text-align: center;
+}
+
+.services-section h2 {
+  font-size: 2.6rem;
+  margin-bottom: 60px;
+  background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 40%, #2c3e50 100%);
+  color: #eae2b7;
+  text-shadow: 0 0 10px rgba(255, 200, 80, 0.6);
+  position: relative;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* fixed 3 columns */
+  gap: 40px;
+  max-width: 1100px; /* keeps it centered */
+  margin: 0 auto; /* centers the grid */
+}
+
+.service-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid #d4af37;
+  border-radius: 18px;
+  padding: 30px 20px;
+  box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.3),
+    0 6px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 12px 28px rgba(212, 175, 55, 0.6),
+    inset 0 0 15px rgba(255, 245, 200, 0.5);
+}
+
+.service-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 15px auto;
+  background: linear-gradient(145deg, #ffd369, #d4af37);
+  color: #1b263b;
+    display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5),
+    0 0 20px rgba(212, 175, 55, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.2);
+  box-shadow: 0 0 35px rgba(212, 175, 55, 0.9);
+}
+
+.service-card h3 {
+  margin-bottom: 10px;
+  color: #6a4b00;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #3a2a10;
+}

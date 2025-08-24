@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glyph Cursor</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #000 70%, #111 100%);
+      overflow: hidden;
+      font-family: 'Cinzel', serif;
+      cursor: none;
+    }
+    
+    /* Cursor as glyph */
+    .glyph-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      font-size: 60px; /* Bigger size */
+      color: gold;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.9), 
+                   0 0 25px gold, 
+                   0 0 50px orange;
+      transform: translate(-50%, -50%);
+      transition: transform 0.25s ease-out, 
+                  text-shadow 0.25s ease, 
+                  color 0.25s ease;
+      z-index: 10;
+    }
+
+    /* Trail glyphs */
+    .glyph {
+      position: absolute;
+      font-size: 35px;
+      color: gold;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px gold, 0 0 40px orange;
+      opacity: 0;
+      animation: fadeOut 2s forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; transform: scale(0.8); }
+      50% { opacity: 0.8; transform: scale(1.3); }
+      100% { opacity: 0; transform: scale(1); }
+    }
+
+    /* Magical click animation */
+    .click-animate {
+      transform: translate(-50%, -50%) scale(1.6) rotate(15deg);
+      text-shadow: 0 0 20px gold, 0 0 40px orange, 0 0 80px red;
+      color: #ffcc33;
+    }
+  </style>
+</head>
+<body>
+  <div class="glyph-cursor">𓂀</div>
+
+<script>
+  const cursor = document.querySelector(".glyph-cursor");
+
+  // Ancient glyphs
+  const glyphs = ["𓂀", "𓏏", "𓆣", "𓇋", "𓍯", "𓅓", "𓊃", "𓋹", "𓏤", "𓎼"];
+  let glyphIndex = 0;
+
+  // Cursor follows mouse
+  document.addEventListener("mousemove", (e) => {
+    cursor.style.left = e.pageX + "px";
+    cursor.style.top = e.pageY + "px";
+  });
+
+  document.addEventListener("touchmove", (e) => {
+    const touch = e.touches[0];
+    cursor.style.left = touch.clientX + "px";
+    cursor.style.top = touch.clientY + "px";
+  });
+
+  // Change cursor glyph on click with animation
+  document.addEventListener("click", () => {
+    glyphIndex = (glyphIndex + 1) % glyphs.length;
+    cursor.innerText = glyphs[glyphIndex];
+
+    // Add magical effect
+    cursor.classList.add("click-animate");
+
+    // Remove effect smoothly
+    setTimeout(() => {
+      cursor.classList.remove("click-animate");
+    }, 300);
+  });
+</script>
+</body>
+</html>

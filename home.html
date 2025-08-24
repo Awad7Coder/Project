@@ -1,0 +1,424 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shining Ankh</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        background: radial-gradient(circle at center, #000000, #0a0a0a 80%);
+        overflow: hidden;
+      }
+
+      /* Section wrapper */
+      .section-wrapper {
+        position: relative;
+        width: 100%;
+        padding: 0 40px;
+        margin-top: 15%;
+        box-sizing: border-box;
+      }
+
+      /* Ankh container (rises in) */
+      .ankh-container {
+        position: absolute;
+        bottom: -64px;
+        left: 50%;
+        width: 200px;
+        height: 340px;
+        filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.25));
+        transform: translateX(-50%) translateY(50%);
+        opacity: 0;
+        animation: riseIn 3s ease-out forwards;
+        z-index: 3;
+      }
+
+      @keyframes riseIn {
+        0% {
+          opacity: 0;
+          transform: translateX(-50%) translateY(50px) scale(0.7);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0) scale(1);
+        }
+      }
+
+      /* Loop */
+      .ankh-loop {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        height: 160px;
+      }
+
+      .ankh-loop:before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 30px;
+        width: 90px;
+        height: 160px;
+        border: 12px solid #c89b3c;
+        border-radius: 50% 50% 52% 52% / 50% 50% 60% 60%;
+        border-bottom: none;
+        background: radial-gradient(circle at 40% 40%, #fff8dc, #e1b653, #a66f00);
+        box-sizing: border-box;
+        animation: loopShine 4s ease-out forwards;
+        animation-delay: 2.5s;
+      }
+
+      @keyframes loopShine {
+        0% {
+          box-shadow: 0 0 20px gold, 0 0 60px rgba(255, 215, 0, 0.7);
+        }
+        60% {
+          box-shadow: 0 0 120px gold, 0 0 250px rgba(255, 215, 0, 1);
+        }
+        100% {
+          box-shadow: 0 0 40px gold, 0 0 80px rgba(255, 215, 0, 0.8);
+        }
+      }
+
+      /* Stem */
+      .ankh-stem {
+        position: absolute;
+        top: 160px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 24px;
+        height: 200px;
+        background: linear-gradient(to bottom, #ffe6a7, #d4af37, #8c5e10);
+        clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+        animation: partShine 4s ease-out forwards;
+        animation-delay: 2.7s;
+      }
+
+      .ankh-arms {
+        position: absolute;
+        top: 160px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 160px;
+        height: 24px;
+        background: linear-gradient(to right, #ffe6a7, #d4af37, #8c5e10);
+        border-radius: 15px;
+        animation: partShine 4s ease-out forwards;
+        animation-delay: 2.9s;
+      }
+
+      @keyframes partShine {
+        0% {
+          box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+        60% {
+          box-shadow: 0 0 90px rgba(255, 215, 0, 1);
+        }
+        100% {
+          box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+        }
+      }
+
+      /* Inner loop */
+      .ankh-loop-inner {
+        position: absolute;
+        top: 25px;
+        left: 30px;
+        width: 90px;
+        height: 110px;
+        border: 6px solid rgba(255, 215, 0, 0.6);
+        border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+        border-bottom: none;
+        animation: innerShine 4s ease-out forwards;
+        animation-delay: 2.8s;
+      }
+
+      @keyframes innerShine {
+        0% {
+          border-color: rgba(255, 215, 0, 0.4);
+          box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        }
+        60% {
+          border-color: rgba(255, 255, 200, 1);
+          box-shadow: 0 0 80px rgba(255, 255, 160, 1);
+        }
+        100% {
+          border-color: rgba(255, 215, 0, 0.9);
+          box-shadow: 0 0 35px rgba(255, 215, 0, 0.8);
+        }
+      }
+
+      /* Full-section glow aura (only once, then fades away) */
+      .ankh-glow-overlay {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: radial-gradient(circle at center, rgba(255, 215, 0, 0.7), transparent 70%);
+        opacity: 0;
+        z-index: -1;
+        animation: auraExpand 6s ease-out forwards;
+        animation-delay: 3s;
+      }
+
+      @keyframes auraExpand {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(1);
+        }
+        60% {
+          opacity: 0.9;
+          transform: translate(-50%, -50%) scale(15);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(20);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section-wrapper">
+      <div class="ankh-container">
+        <div class="ankh-glow-overlay"></div>
+        <div class="ankh-loop">
+        </div>
+        <div class="ankh-stem"></div>
+        <div class="ankh-arms"></div>
+      </div>
+    </div>
+
+    
+  </body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shining Ankh with Logo</title>
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <!-- Bootstrap  -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <noscript
+      ><link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap"
+        rel="stylesheet"
+    /></noscript>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <section class="hero">
+      <!-- Container for the CSS animated background shapes -->
+      <div class="bg-container">
+        <div class="symbol">𓂀</div>
+        <!-- Eye of Horus -->
+        <div class="symbol">𓋹</div>
+        <!-- Scarab -->
+        <div class="symbol">𓏏</div>
+        <!-- Lotus -->
+        <div class="symbol">𓉐</div>
+        <!-- Pyramid/Temple -->
+        <div class="symbol">1</div>
+        <!-- Binary -->
+        <div class="symbol">0</div>
+        <!-- Binary -->
+      </div>
+
+      <div class="section-wrapper">
+        <!-- Ankh Animation -->
+        <div class="ankh-container">
+          <div class="ankh-glow-overlay"></div>
+          <div class="ankh-loop"></div>
+          <div class="ankh-stem"></div>
+          <div class="ankh-arms"></div>
+        </div>
+
+        <!-- Logo -->
+        <div class="logo">AWAD FAHIM</div>
+
+        <!-- USP Tagline -->
+        <p class="usp">
+          Pharaonic Dreamer | Chatbot AI & Full-Stack Programmer
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT + REST SECTIONS -->
+    <div class="content-sections">
+      <!-- ABOUT SECTION -->
+      <section id="about" class="about-section">
+        <div class="hieroglyph-divider top">𓏏𓂀𓋹𓉐𓊖</div>
+
+        <div class="scroll-container">
+          <div class="about-content">
+            <h2>About Me</h2>
+            <p>
+              As a developer, I bridge creativity with technology — blending
+              full-stack development, artificial intelligence, and chatbot
+              systems to craft digital solutions that are both innovative and
+              impactful. From building e-commerce platforms that elevate user
+              experience to developing intelligent chatbots and cultural
+              heritage databases, I thrive at the intersection of design and
+              functionality. My unique journey, rooted in Archaeological
+              Information Systems at Cairo University, allows me to combine
+              technical expertise with storytelling — creating modern web
+              experiences that are engaging, scalable, and timeless.
+            </p>
+          </div>
+          <div class="about-image">
+            <img src="images/hero.png" alt="About Me" />
+          </div>
+        </div>
+
+        <div class="hieroglyph-divider top">𓏏𓂀𓋹𓉐𓊖</div>
+      </section>
+
+      <section class="skills-section">
+        <h2 class="skills-title">Skills</h2>
+        <div class="orbit">
+          <div class="skill-orb">HTML / CSS</div>
+          <div class="skill-orb">JavaScript</div>
+          <div class="skill-orb">React</div>
+          <div class="skill-orb">PHP / Laravel</div>
+          <div class="skill-orb">SQL / MySQL</div>
+          <div class="skill-orb">Python / AI</div>
+          <div class="skill-orb">Machine Learning</div>
+          <div class="skill-orb">NLP</div>
+          <div class="skill-orb">Git / GitHub</div>
+          <div class="skill-orb">C++ / C</div>
+          <div class="skill-orb">Problem Solving</div>
+          <div class="skill-orb">UI / UX</div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section class="projects-section temple-wall" id="projects">
+        <h2>Projects</h2>
+
+        <div class="projects-grid">
+          <div class="project-card">
+            <div class="project-image">
+              <img src="images/mosques.jpg" alt="Mosques of Cairo" />
+            </div>
+            <div class="project-info">
+              <h3>Mosques of Cairo Website</h3>
+              <p>
+                A visually informative website showcasing Cairo’s historic
+                mosques with clean UI, responsive design, and interactive
+                JavaScript.
+              </p>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">
+              <img src="images/metro.jpg" alt="Metro Shopping" />
+            </div>
+            <div class="project-info">
+              <h3>Metro Shopping</h3>
+              <p>
+                A dynamic e-commerce showcase with sliding product cards,
+                interactive navigation, and smooth performance optimization.
+              </p>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">
+              <img src="images/img1.png" alt="Excavation Database" />
+            </div>
+            <div class="project-info">
+              <h3>Excavation Database Management</h3>
+              <p>
+                Desktop app (C# + MySQL) to manage excavation records,
+                artifacts, and team activities with integrity and
+                categorization.
+              </p>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">
+              <img src="images/museum.jpg" alt="Amenhotep Museum Database" />
+            </div>
+            <div class="project-info">
+              <h3>Amenhotep Museum Database</h3>
+              <p>
+                Full-stack Laravel + React system for managing and presenting
+                archaeological data with responsive UI and secure database
+                integration.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services-section" id="services">
+  <h2>My Services</h2>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <h3>Creativity</h3>
+      <p>Unique design thinking and innovative solutions for every project.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🤖</div>
+      <h3>Chatbot AI</h3>
+      <p>Building smart conversational agents powered by NLP and AI.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">💻</div>
+      <h3>Web Development</h3>
+      <p>Responsive websites using HTML, CSS, JavaScript, React & Laravel.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Database Systems</h3>
+      <p>Design and management of secure and scalable SQL databases.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📝</div>
+      <h3>PowerPoint & Word</h3>
+      <p>Professional reports, presentations, and document formatting.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📈</div>
+      <h3>Excel</h3>
+      <p>Data analysis, formulas, and automation for smarter workflows.</p>
+    </div>
+  </div>
+</section>
+
+    </div>
+
+    <script src="js/main.js" defer></script>
+    <!-- Bootstrap  -->
+    <script src="js/jquery.slim.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+  </body>
+</html>

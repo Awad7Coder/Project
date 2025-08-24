@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills Orbital Section</title>
+<style>
+  .projects-section {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  background: linear-gradient(
+      145deg,
+      rgba(20, 15, 5, 0.95) 0%,
+      rgba(40, 30, 15, 0.92) 40%,
+      rgba(15, 10, 5, 0.96) 100%
+    ),
+    url("images/pharaonic-pattern.png");
+  background-blend-mode: multiply;
+  background-size: cover;
+  background-position: center;
+  color: #f5e6c8;
+  padding: 100px 40px;
+  text-align: center;
+}
+
+.projects-section h2 {
+  font-size: 2.8rem;
+  color: #ffd369;
+  text-shadow: 0 0 12px rgba(255, 200, 80, 0.8);
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.projects-section h2::before,
+.projects-section h2::after {
+  content: "𓋹𓏏𓊹𓏏𓋹";
+  font-size: 1.4rem;
+  color: #ffd369;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.projects-section h2::before { top: -35px; }
+.projects-section h2::after { bottom: -35px; }
+
+/* Pyramid Grid Layout */
+.pyramid-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  justify-items: center;
+}
+
+/* Pyramid Shape Placement */
+.pyramid-grid .project-card:nth-child(1) {
+  grid-column: 2; /* top capstone */
+}
+.pyramid-grid .project-card:nth-child(2),
+.pyramid-grid .project-card:nth-child(3) {
+  grid-column: span 1;
+}
+.pyramid-grid .project-card:nth-child(4) {
+  grid-column: 2 / span 1; /* base centered */
+}
+
+/* Project Cards */
+.project-card {
+  background: linear-gradient(145deg, #e2c58b, #cdaa2c);
+  border: 3px solid #8b6b21;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3),
+              0 6px 20px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 320px;
+}
+
+.project-card h3 {
+  color: #3a2505;
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #2d1e05;
+}
+
+.project-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 12px 28px rgba(212, 175, 55, 0.5),
+              inset 0 0 15px rgba(255, 245, 200, 0.25);
+}
+
+</style>
+</head>
+<body>
+<!-- PROJECTS SECTION -->
+<section class="projects-section" id="projects">
+  <h2>Projects</h2>
+
+  <div class="pyramid-grid">
+    <!-- Top Capstone -->
+    <div class="project-card">
+      <h3>Amenhotep Museum Database</h3>
+      <p>
+        Full-stack Laravel + React system for managing and presenting
+        archaeological data with responsive UI and secure database integration.
+      </p>
+    </div>
+
+    <!-- Middle Row -->
+    <div class="project-card">
+      <h3>Excavation Database Management</h3>
+      <p>
+        Desktop app (C# + MySQL) to manage excavation records, artifacts,
+        and team activities with integrity and categorization.
+      </p>
+    </div>
+    <div class="project-card">
+      <h3>Metro Shopping</h3>
+      <p>
+        A dynamic e-commerce showcase with sliding product cards,
+        interactive navigation, and smooth performance optimization.
+      </p>
+    </div>
+
+    <!-- Base Row -->
+    <div class="project-card">
+      <h3>Mosques of Cairo Website</h3>
+      <p>
+        A visually informative website showcasing Cairo’s historic mosques
+        with clean UI, responsive design, and interactive JavaScript features.
+      </p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
